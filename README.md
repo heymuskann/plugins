@@ -10,7 +10,7 @@
 </h1>
 
 <p>
-  <a href="#official-plugins"><img src="https://img.shields.io/badge/plugins-17%20official-fa5615?style=flat-square&labelColor=3f3f46" alt="17 official plugins (15 Tier 2 + 2 Tier 3)"></a>
+  <a href="#official-plugins"><img src="https://img.shields.io/badge/plugins-18%20official-fa5615?style=flat-square&labelColor=3f3f46" alt="18 official plugins (16 Tier 2 + 2 Tier 3)"></a>
   <a href="#writing-a-plugin"><img src="https://img.shields.io/badge/runtime-QuickJS%20Wasm%20%2B%20Native-0f766e?style=flat-square&labelColor=3f3f46" alt="QuickJS Wasm sandbox and Native Tier 3"></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20%2F%20AGPL--3.0-71717a?style=flat-square&labelColor=3f3f46" alt="Dual License: MIT (Tier 2) / AGPL-3.0 (Tier 3)"></a>
 </p>
@@ -42,7 +42,7 @@ These plugins are published to the Kettu Marketplace under `@kettu-labs`. Open *
 
 <a id="official-plugins"></a>
 
-## Official Plugins (15 Tier 2 · MIT)
+## Official Plugins (16 Tier 2 · MIT)
 
 | Plugin                                   | Category      | What it does                                                                                                                                         |
 | :--------------------------------------- | :------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -60,6 +60,7 @@ These plugins are published to the Kettu Marketplace under `@kettu-labs`. Open *
 | [S3 Cloud Sync](sync-s3/README.md)       | Productivity  | Zero-knowledge E2EE Kettu cloud sync backend for AWS S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, and other S3-compatible object storage.      |
 | [WebDAV Cloud Sync](sync-webdav/README.md) | Productivity | Zero-knowledge E2EE Kettu cloud sync backend for WebDAV services (Jianguoyun, Nextcloud, Alist / OpenList, Synology NAS) using a flat file layout.   |
 | [Mem0 Memory](memory-mem0/README.md)     | Productivity  | Pluggable semantic cross-app memory backend for Kettu powered by Mem0 Cloud or a self-hosted Mem0 server across global, project, and Bot layers.    |
+| [supermemory](memory-supermemory/README.md) | Productivity | Pluggable memory backend for Kettu powered by supermemory, cloud or self-hosted: semantic search, a learned profile at session start, and a separate namespace for the global layer, each project, and each Bot. |
 | [Remote Workspace Bridge](remote-workspace/README.md) | Development | Develop a local project using Claude Code on a remote machine (such as a Mac Mini) via E2EE real-time sync and controlled local_exec MCP over Kettu Relay. |
 
 ## Official Native Plugins (2 Tier 3 · AGPL-3.0)
