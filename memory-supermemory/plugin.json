@@ -1,0 +1,179 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "memory-supermemory",
+  "version": "1.0.0",
+  "description": "Pluggable memory backend for Kettu powered by supermemory, in the cloud or self-hosted.",
+  "author": {
+    "name": "Kettu"
+  },
+  "homepage": "https://github.com/KettuAI/plugins/tree/main/memory-supermemory",
+  "repository": "https://github.com/KettuAI/plugins",
+  "license": "MIT",
+  "keywords": [
+    "kettu",
+    "memory",
+    "supermemory",
+    "semantic-search",
+    "profile",
+    "context",
+    "self-hosted"
+  ],
+  "extensions": {
+    "sh.kettu": {
+      "format": 1,
+      "category": "productivity",
+      "kettu": ">=0.1.87 || 0.0.0",
+      "title": {
+        "en": "supermemory",
+        "zh-CN": "supermemory 记忆"
+      },
+      "description": {
+        "en": "Connect Kettu's pluggable memory to supermemory. Global, project and Bot memory each live in their own namespace, and a new session starts with what supermemory learned from that layer.",
+        "zh-CN": "将 Kettu 的可插拔记忆接入 supermemory。全局、项目与 Bot 记忆各自存放在独立的命名空间中，新会话开始时会带上 supermemory 从该层提炼出的要点。"
+      },
+      "script": "./sh.kettu/main.js",
+      "api": 1,
+      "permissions": [
+        "network.custom"
+      ],
+      "settings": [
+        {
+          "key": "endpoint",
+          "type": "url",
+          "required": true,
+          "default": "https://api.supermemory.ai",
+          "title": {
+            "en": "supermemory API URL",
+            "zh-CN": "supermemory API 地址"
+          },
+          "description": {
+            "en": "Keep the default for supermemory's cloud API, or enter the http(s):// URL of your self-hosted supermemory server.",
+            "zh-CN": "使用 supermemory 云端 API 时保留默认值；自托管时请填写你的 supermemory 服务的 http(s):// 地址。"
+          }
+        },
+        {
+          "key": "apiKey",
+          "type": "secret",
+          "required": false,
+          "title": {
+            "en": "API Key",
+            "zh-CN": "API Key"
+          },
+          "description": {
+            "en": "Your supermemory API key (it starts with sm_). Required for the cloud API. Stored encrypted in your system keychain.",
+            "zh-CN": "你的 supermemory API 密钥（以 sm_ 开头）。使用云端 API 时必填，加密保存在系统钥匙串中。"
+          }
+        },
+        {
+          "key": "namespace",
+          "type": "string",
+          "required": true,
+          "default": "kettu",
+          "title": {
+            "en": "Namespace",
+            "zh-CN": "命名空间"
+          },
+          "description": {
+            "en": "The supermemory namespace for global memory. Each project and Bot gets its own namespace under this name. Enter the namespace your other supermemory apps use to share global memory with them.",
+            "zh-CN": "存放全局记忆的 supermemory 命名空间。每个项目和 Bot 会在此名称下获得各自独立的命名空间。填写其他 supermemory 应用使用的命名空间，即可与它们共享全局记忆。"
+          }
+        },
+        {
+          "key": "contextLimit",
+          "type": "select",
+          "default": "20",
+          "title": {
+            "en": "Session context limit",
+            "zh-CN": "会话上下文注入上限"
+          },
+          "description": {
+            "en": "The most recent entries listed when a session starts, after what supermemory learned from them.",
+            "zh-CN": "新会话开始时列出的最近条目数量上限，列在 supermemory 提炼出的要点之后。"
+          },
+          "options": [
+            {
+              "value": "10",
+              "title": {
+                "en": "10 entries",
+                "zh-CN": "10 条"
+              }
+            },
+            {
+              "value": "20",
+              "title": {
+                "en": "20 entries (default)",
+                "zh-CN": "20 条（默认）"
+              }
+            },
+            {
+              "value": "30",
+              "title": {
+                "en": "30 entries",
+                "zh-CN": "30 条"
+              }
+            },
+            {
+              "value": "50",
+              "title": {
+                "en": "50 entries",
+                "zh-CN": "50 条"
+              }
+            }
+          ]
+        }
+      ],
+      "memoryBackend": {
+        "id": "supermemory",
+        "title": {
+          "en": "supermemory",
+          "zh-CN": "supermemory"
+        },
+        "description": {
+          "en": "Semantic search, plus a profile supermemory learns from each layer's memories. Cloud or self-hosted.",
+          "zh-CN": "提供语义搜索，并由 supermemory 从每一层的记忆中提炼要点概要。支持云端或自托管。"
+        },
+        "layers": [
+          "global",
+          "project",
+          "bot"
+        ],
+        "capabilities": {
+          "semanticSearch": true,
+          "write": true,
+          "update": true,
+          "delete": true,
+          "sessionContext": true
+        }
+      },
+      "views": [
+        {
+          "id": "status",
+          "kind": "detail",
+          "title": {
+            "en": "supermemory",
+            "zh-CN": "supermemory 记忆状态"
+          },
+          "description": {
+            "en": "See the API URL, key and namespaces, and test the connection.",
+            "zh-CN": "查看 API 地址、密钥与命名空间配置，并测试连接。"
+          },
+          "icon": "database",
+          "page": true
+        }
+      ],
+      "actions": [
+        {
+          "id": "test",
+          "title": {
+            "en": "Test supermemory connection",
+            "zh-CN": "测试 supermemory 连接"
+          },
+          "description": {
+            "en": "Check that the supermemory API answers and accepts your key.",
+            "zh-CN": "检查 supermemory API 是否可以连通，以及密钥是否有效。"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -21,6 +21,7 @@ const NAMES = [
   'sync-webdav',
   'remote-workspace',
   'memory-mem0',
+  'memory-supermemory',
 ]
 const LISTENERS = {
   mentions: 'mention.search',
@@ -53,6 +54,7 @@ const EXPECTED_CATEGORIES = {
   'sync-webdav': 'productivity',
   'remote-workspace': 'development',
   'memory-mem0': 'productivity',
+  'memory-supermemory': 'productivity',
 }
 const ALLOWED_CATEGORIES = new Set(['bots', 'development', 'notifications', 'desktop-ui', 'productivity', 'automation'])
 
@@ -297,6 +299,7 @@ test('required settings and page views match each plugin', () => {
   assert.equal(entryOf('sync-webdav').kettu, '>=0.1.61 || 0.0.0')
   assert.deepEqual(requiredOf('remote-workspace'), [])
   assert.deepEqual(requiredOf('memory-mem0'), ['endpoint', 'userId'])
+  assert.deepEqual(requiredOf('memory-supermemory'), ['endpoint', 'namespace'])
 
   const viewOf = (name, id) => (entryOf(name).views ?? []).find((v) => v.id === id)
   for (const name of [
@@ -307,6 +310,7 @@ test('required settings and page views match each plugin', () => {
     'sync-webdav',
     'remote-workspace',
     'memory-mem0',
+    'memory-supermemory',
     'custom-quota',
   ]) {
     const status = viewOf(name, 'status')
